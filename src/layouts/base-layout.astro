@@ -3,6 +3,12 @@ import "~/styles/global.css";
 
 import Navbar from "./components/navbar.astro";
 import Sidebar from "./components/sidebar.astro";
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
 ---
 
 <html lang="en">
@@ -11,13 +17,13 @@ import Sidebar from "./components/sidebar.astro";
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{title}</title>
 	</head>
 	<body>
 		<div class="drawer lg:drawer-open">
 			<input id="app-drawer" type="checkbox" class="drawer-toggle" />
 			<div class="drawer-content flex min-h-screen flex-col p-2">
-				<Navbar />
+				<Navbar {title} />
 
 				<div class="flex-1 pt-2">
 					<main class="rounded-box min-h-full p-4 shadow-sm">
@@ -48,11 +54,3 @@ import Sidebar from "./components/sidebar.astro";
 	import "htmx.org";
 	import "iconify-icon";
 </script>
-
-<style is:global>
-	@reference "~/styles/global.css";
-
-	:is(.navbar, .drawer-side) iconify-icon {
-		@apply my-1.5 inline-block;
-	}
-</style>

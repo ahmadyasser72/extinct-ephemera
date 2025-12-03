@@ -24,10 +24,13 @@ const { items } = Astro.props;
 					<li>
 						<a
 							href={url}
-							class="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+							class:list={[
+								"is-drawer-close:tooltip is-drawer-close:tooltip-right",
+								Astro.url.pathname === url && "menu-active",
+							]}
 							data-tip={label}
 						>
-							<iconify-icon {icon} width="20" />
+							<iconify-icon {icon} width="none" />
 							<span class="is-drawer-close:hidden">{label}</span>
 						</a>
 					</li>
