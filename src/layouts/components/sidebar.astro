@@ -18,7 +18,15 @@ const { items } = Astro.props;
 	<div
 		class="bg-base-200 is-drawer-close:w-14 lg:rounded-box is-drawer-open:w-64 flex min-h-full flex-col items-start shadow-sm"
 	>
-		<ul class="menu w-full grow">
+		<ul
+			id="sidebar-menu"
+			class="menu w-full grow"
+			hx-boost="true"
+			hx-target="main"
+			hx-select="main"
+			hx-swap="outerHTML"
+			hx-select-oob="#sidebar-menu, #navbar-title"
+		>
 			{
 				items.map(({ label, icon, url }) => (
 					<li>

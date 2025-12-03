@@ -18,6 +18,11 @@ const { title } = Astro.props;
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+
+		<meta
+			name="htmx-config"
+			content={JSON.stringify({ globalViewTransitions: true })}
+		/>
 	</head>
 	<body>
 		<div class="drawer lg:drawer-open">
