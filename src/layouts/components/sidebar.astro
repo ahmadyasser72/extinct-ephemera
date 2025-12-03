@@ -1,0 +1,38 @@
+---
+interface SidebarItem {
+	label: string;
+	icon: string;
+	url: string;
+}
+
+interface Props {
+	items: SidebarItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="drawer-side is-drawer-close:overflow-visible lg:p-1">
+	<label for="app-drawer" aria-label="close sidebar" class="drawer-overlay"
+	></label>
+	<div
+		class="bg-base-200 is-drawer-close:w-14 lg:rounded-box is-drawer-open:w-64 flex min-h-full flex-col items-start shadow-sm"
+	>
+		<ul class="menu w-full grow">
+			{
+				items.map(({ label, icon, url }) => (
+					<li>
+						<a
+							href={url}
+							class="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+							data-tip={label}
+						>
+							<iconify-icon {icon} width="20" />
+							<span class="is-drawer-close:hidden">{label}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</div>
